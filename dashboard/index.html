@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Token Launch Radar</h1>
+        <p class="tagline">Every protocol that still records no token, ranked by what its launch would be worth — and exactly how to farm it before it happens.</p>
+      </div>
+    </div>
+    <div class="meta" id="meta"></div>
+    <div class="stats" id="stats"></div>
+    <nav class="tabs" id="tabs" aria-label="Views">
+      <button type="button" data-view="board" class="on">The board</button>
+      <button type="button" data-view="live">Already trading</button>
+      <button type="button" data-view="model">How the model works</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="view-board" class="view">
+    <div class="controls" id="controls">
+      <label class="ctl grow">Search
+        <input type="search" id="q" placeholder="Protocol or category…" autocomplete="off">
+      </label>
+      <label class="ctl">Category
+        <select id="f-category"><option value="all">All categories</option></select>
+      </label>
+      <label class="ctl">Chain
+        <select id="f-chain"><option value="all">All chains</option></select>
+      </label>
+      <label class="ctl">Min TVL
+        <select id="f-tvl">
+          <option value="0">Any size</option>
+          <option value="10000000">$10M+</option>
+          <option value="50000000">$50M+</option>
+          <option value="250000000">$250M+</option>
+          <option value="1000000000">$1B+</option>
+        </select>
+      </label>
+      <label class="ctl">Set
+        <select id="f-set">
+          <option value="all">Whole board</option>
+          <option value="watchlist">Watchlist only</option>
+          <option value="early">Early finds only</option>
+        </select>
+      </label>
+      <label class="ctl">Sort
+        <select id="f-sort">
+          <option value="implied">Implied value</option>
+          <option value="tvl">TVL</option>
+          <option value="growth">7-day growth</option>
+          <option value="age">Age</option>
+          <option value="multiple">Category multiple</option>
+        </select>
+      </label>
+    </div>
+    <p class="count" id="count" role="status"></p>
+    <div class="table-wrap">
+      <table class="board" id="board-table">
+        <thead><tr>
+          <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+          <th class="num">Multiple</th><th class="num">Implied value</th><th></th>
+        </tr></thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="board-empty" hidden>No protocol matches those filters. Loosen one and the radar sweeps again.</p>
+  </section>
+
+  <section id="view-detail" class="view" hidden>
+    <button type="button" class="back" id="back">← Back to the board</button>
+    <div id="detail"></div>
+  </section>
+
+  <section id="view-live" class="view" hidden>
+    <h2>Already trading — the yardstick, not the board</h2>
+    <p class="lede">These protocols' tokens exist, so the radar never ranks them. They are shown at the market's own
+    values because they calibrate the model: each category's multiple is the median market-cap / TVL ratio of the
+    live protocols in it. A pre-token protocol is scored as if its launch landed at its own category's going rate.</p>
+    <div class="table-wrap">
+      <table class="board" id="live-table">
+        <thead><tr>
+          <th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">Market cap</th><th class="num">TVL</th><th class="num">Mcap / TVL</th><th class="num">7d</th>
+        </tr></thead>
+        <tbody id="live-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-model" class="view" hidden>
+    <h2>How the model works</h2>
+    <div id="model-body"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Implied value is this radar's own model claim, computed only from the snapshot's figures; it is not a
+  prediction that a token will be issued, or when. A protocol here <em>records no token</em> in DefiLlama's data as
+  of the snapshot date — that is a statement about the record, not proof that no token exists. Farm plans are
+  starting points, not financial advice: check a protocol's own app before committing funds.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
