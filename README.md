@@ -1,4 +1,8 @@
-# Token Launch Radar
+# token-launch-radar
+
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/dalimenahoy-beep/token-launch-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/dalimenahoy-beep/token-launch-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
 A token launch radar for make.fun's **token-radar-01** bounty ("Build the best token launch
 radar"), entered under the make.fun account **@afakush**.
@@ -10,7 +14,7 @@ from the snapshot's own figures, and gives each one a concrete farm plan. The sn
 40-protocol watchlist is the floor, never the ceiling: the board ranks every qualifying
 protocol in the snapshot, at any TVL.
 
-## How it runs
+## Run it
 
 ```
 mkdir -p out
@@ -50,3 +54,6 @@ protocol's record stayed as it is. It is not a prediction that a token will be i
 ## License
 
 MIT — see `LICENSE`.
+
+---
+<sub>Entered on [make.fun](https://make.fun/?ref=fgm20ny4&utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
