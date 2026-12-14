@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<title>Token Launch Radar — pre-token protocols ranked by expected launch value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -13,15 +13,17 @@
       <div class="brand-mark" aria-hidden="true"><span></span></div>
       <div>
         <h1>Token Launch Radar</h1>
-        <p class="tagline">Every protocol that still records no token, ranked by what its launch would be worth — and exactly how to farm it before it happens.</p>
+        <p class="tagline">Every protocol that still records no token, ranked by expected launch value —
+        what a launch would be worth, weighted by how launch-ready its record looks — with a costed farm plan for each.</p>
       </div>
     </div>
     <div class="meta" id="meta"></div>
     <div class="stats" id="stats"></div>
+    <div class="method" id="method"></div>
     <nav class="tabs" id="tabs" aria-label="Views">
       <button type="button" data-view="board" class="on">The board</button>
       <button type="button" data-view="live">Already trading</button>
-      <button type="button" data-view="model">How the model works</button>
+      <button type="button" data-view="model">Model &amp; evidence</button>
     </nav>
   </div>
 </header>
@@ -37,6 +39,14 @@
       </label>
       <label class="ctl">Chain
         <select id="f-chain"><option value="all">All chains</option></select>
+      </label>
+      <label class="ctl">Verdict
+        <select id="f-verdict">
+          <option value="all">All verdicts</option>
+          <option value="FARM">FARM only</option>
+          <option value="MARGINAL">MARGINAL only</option>
+          <option value="SKIP">SKIP only</option>
+        </select>
       </label>
       <label class="ctl">Min TVL
         <select id="f-tvl">
@@ -56,11 +66,13 @@
       </label>
       <label class="ctl">Sort
         <select id="f-sort">
-          <option value="implied">Implied value</option>
+          <option value="expected">Expected value</option>
+          <option value="launch">Launch value</option>
+          <option value="odds">Launch odds</option>
+          <option value="net">Net $/hour</option>
           <option value="tvl">TVL</option>
           <option value="growth">7-day growth</option>
           <option value="age">Age</option>
-          <option value="multiple">Category multiple</option>
         </select>
       </label>
     </div>
@@ -68,9 +80,10 @@
     <div class="table-wrap">
       <table class="board" id="board-table">
         <thead><tr>
-          <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">#</th><th>Protocol</th><th>Category</th>
           <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
-          <th class="num">Multiple</th><th class="num">Implied value</th><th></th>
+          <th class="num">Launch value</th><th class="num">Odds</th>
+          <th class="num">Expected value</th><th>Verdict</th>
         </tr></thead>
         <tbody id="board-body"></tbody>
       </table>
@@ -84,10 +97,10 @@
   </section>
 
   <section id="view-live" class="view" hidden>
-    <h2>Already trading — the yardstick, not the board</h2>
+    <h2>Already trading — the calibration set, not the board</h2>
     <p class="lede">These protocols' tokens exist, so the radar never ranks them. They are shown at the market's own
-    values because they calibrate the model: each category's multiple is the median market-cap / TVL ratio of the
-    live protocols in it. A pre-token protocol is scored as if its launch landed at its own category's going rate.</p>
+    values because they fit the model: the value curve is regressed on the live protocols that record a market cap,
+    and the launch-odds model learns what a launched protocol's record looks like from the whole non-product universe.</p>
     <div class="table-wrap">
       <table class="board" id="live-table">
         <thead><tr>
@@ -100,16 +113,18 @@
   </section>
 
   <section id="view-model" class="view" hidden>
-    <h2>How the model works</h2>
+    <h2>Model &amp; evidence</h2>
     <div id="model-body"></div>
   </section>
 </main>
 
 <footer>
-  <p>Implied value is this radar's own model claim, computed only from the snapshot's figures; it is not a
-  prediction that a token will be issued, or when. A protocol here <em>records no token</em> in DefiLlama's data as
-  of the snapshot date — that is a statement about the record, not proof that no token exists. Farm plans are
-  starting points, not financial advice: check a protocol's own app before committing funds.</p>
+  <p>Expected value is this radar's own model claim, computed only from the snapshot's figures: a fitted launch
+  value weighted by fitted launch odds. It is not a prediction that a token will be issued, or when — odds say how
+  much a record resembles protocols that already launched, nothing more. A protocol here <em>records no token</em>
+  in DefiLlama's data as of the snapshot date; that is a statement about the record, not proof that no token
+  exists. Farm verdicts rest on stated cost and allocation-share assumptions, not financial advice: check a
+  protocol's own app before committing funds.</p>
 </footer>
 
 <script src="../data.js"></script>
